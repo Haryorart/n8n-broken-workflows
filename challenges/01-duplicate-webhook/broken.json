@@ -1,0 +1,55 @@
+{
+  "name": "challenge",
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "challenge",
+        "responseMode": "lastNode"
+      },
+      "webhookId": "challenge"
+    },
+    {
+      "name": "Create record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "create-record",
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4010/records",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($(\"Webhook\").item.json.body) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Create record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
