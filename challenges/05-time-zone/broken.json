@@ -1,0 +1,55 @@
+{
+  "name": "challenge",
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "challenge",
+        "responseMode": "lastNode"
+      },
+      "webhookId": "challenge"
+    },
+    {
+      "name": "Create booking",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "create-booking",
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4010/bookings",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: $json.body.name, date: $json.body.startsAt.slice(0, 10) }) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Create booking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
