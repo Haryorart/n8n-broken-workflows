@@ -1,0 +1,14 @@
+{
+  "name": "n8n-broken-workflows",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fix deliberately broken n8n workflows and check your fix automatically",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "check:all": "node scripts/check-all.mjs"
+  },
+  "dependencies": { "n8n": "2.50.20" }
+}
